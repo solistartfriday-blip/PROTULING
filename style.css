@@ -9122,22 +9122,1144 @@ width: 10%;
 
 
 /* =========================
-   GAMBAR 2 SCREEN 6
+   CONTAINER GELOMBANG
 ========================= */
 
-#gambarScreen6_2{
+#gelombangWrapScreen1{
   position:absolute;
 
-  width:9%;
+  inset:0;
 
-  left:37%;
-  top:35%;
+  overflow:visible;
+
+  pointer-events:none;
+
+  z-index:5;
+}
+
+
+/* =========================
+   GELOMBANG ELECTRON
+========================= */
+
+#gelombangElectronScreen1{
+  position:absolute;
+
+  width:100%;
+
+  left:0%;
+
+  top:5%;
+
+  object-fit:contain;
+
+  opacity:0.95;
+
+  filter:
+    drop-shadow(
+      0 0 22px
+      rgba(green)
+    );
+
+  animation:
+    gelombangElectronStable
+    2.5s
+    ease-in-out
+    infinite;
+
+  will-change:
+    transform;
+
+  backface-visibility:hidden;
+
+  image-rendering:auto;
+}
+
+
+
+
+@keyframes gelombangElectronStable{
+
+  0%{
+    transform:
+      scaleY(1);
+  }
+
+  20%{
+    transform:
+      scaleY(1.03);
+  }
+
+  40%{
+    transform:
+      scaleY(1);
+  }
+
+  60%{
+    transform:
+      scaleY(1.04);
+  }
+
+  80%{
+    transform:
+      scaleY(0.99);
+  }
+
+  100%{
+    transform:
+      scaleY(1);
+  }
+}
+
+
+
+#gambarScreen1_A{
+  position:absolute;
+
+  width:33%;
+
+  left:49%;
+  top:30%;
 
   transform:translate(-50%,-50%);
 
   z-index:9999;
 
   pointer-events:none;
+}
+
+
+
+#gambarScreen1_B{
+  position:absolute;
+
+  width:27%;
+
+  left:3%;
+  top:57%;
+
+  transform:translate(-50%,-50%);
+
+  z-index:9999;
+
+  pointer-events:none;
+}
+
+
+
+#efekDaunScreen1{
+  position:absolute;
+
+  inset:0;
+
+  overflow:hidden;
+
+  pointer-events:none;
+
+  z-index:200;
+}
+
+
+
+
+.leaf{
+  position:absolute;
+
+  width:2.2vw;
+  height:4vw;
+
+  background:
+    linear-gradient(
+      180deg,
+
+      #86CB0E 8%,
+      #83C50D 24%,
+      #78BD0B 38%,
+      #67AE07 51%,
+      #4F9A01 63%,
+      #499500 65%,
+      #2F6C00 100%
+    );
+
+  border-radius:
+    100% 0 100% 0;
+
+  opacity:0.9;
+
+  top:-10%;
+
+  filter:
+    drop-shadow(
+      0 0 8px
+      rgba(134,203,14,0.5)
+    );
+
+  animation:
+    daunTurun linear infinite;
+
+  transform-origin:center;
+
+  box-shadow:
+    inset -2px -2px 4px rgba(0,0,0,0.2),
+    inset 2px 2px 4px rgba(255,255,255,0.2);
+}
+
+
+
+
+.leaf1{
+  left:5%;
+
+  animation-duration:7s;
+  animation-delay:0s;
+}
+
+.leaf2{
+  left:18%;
+
+  animation-duration:9s;
+  animation-delay:1s;
+}
+
+.leaf3{
+  left:33%;
+
+  animation-duration:8s;
+  animation-delay:2s;
+}
+
+.leaf4{
+  left:48%;
+
+  animation-duration:10s;
+  animation-delay:0.5s;
+}
+
+.leaf5{
+  left:62%;
+
+  animation-duration:7.5s;
+  animation-delay:1.5s;
+}
+
+.leaf6{
+  left:76%;
+
+  animation-duration:11s;
+  animation-delay:2.5s;
+}
+
+.leaf7{
+  left:88%;
+
+  animation-duration:8.5s;
+  animation-delay:0.8s;
+}
+
+.leaf8{
+  left:95%;
+
+  animation-duration:9.5s;
+  animation-delay:1.8s;
+}
+
+
+
+
+@keyframes daunTurun{
+
+  0%{
+
+    transform:
+      translateY(-15vh)
+      rotate(0deg)
+      translateX(0px);
+
+    opacity:0;
+  }
+
+  10%{
+    opacity:1;
+  }
+
+  25%{
+
+    transform:
+      translateY(25vh)
+      rotate(90deg)
+      translateX(-20px);
+  }
+
+  50%{
+
+    transform:
+      translateY(55vh)
+      rotate(180deg)
+      translateX(20px);
+  }
+
+  75%{
+
+    transform:
+      translateY(80vh)
+      rotate(270deg)
+      translateX(-15px);
+  }
+
+  100%{
+
+    transform:
+      translateY(120vh)
+      rotate(360deg)
+      translateX(15px);
+
+    opacity:0;
+  }
+}
+
+
+
+
+#efekDaunScreen2{
+  position:absolute;
+
+  inset:0;
+
+  overflow:hidden;
+
+  pointer-events:none;
+
+  z-index:200;
+}
+
+
+
+
+.leaf2{
+  position:absolute;
+
+  width:2vw;
+  height:3.8vw;
+
+  top:-15%;
+
+  border-radius:
+    100% 0 100% 0;
+
+  background:
+    linear-gradient(
+      180deg,
+
+      #86CB0E 8%,
+      #83C50D 24%,
+      #78BD0B 38%,
+      #67AE07 51%,
+      #4F9A01 63%,
+      #499500 65%,
+      #2F6C00 100%
+    );
+
+  opacity:0.9;
+
+  filter:
+    drop-shadow(
+      0 0 8px
+      rgba(134,203,14,0.5)
+    );
+
+  animation:
+    daunScreen2Anim linear infinite;
+
+  transform-origin:center;
+
+  box-shadow:
+    inset -2px -2px 4px rgba(0,0,0,0.2),
+    inset 2px 2px 4px rgba(255,255,255,0.2);
+}
+
+
+
+
+.leaf2-1{
+  left:4%;
+  animation-duration:8s;
+  animation-delay:0s;
+}
+
+.leaf2-2{
+  left:18%;
+  animation-duration:10s;
+  animation-delay:1s;
+}
+
+.leaf2-3{
+  left:32%;
+  animation-duration:7s;
+  animation-delay:2s;
+}
+
+.leaf2-4{
+  left:47%;
+  animation-duration:11s;
+  animation-delay:1.5s;
+}
+
+.leaf2-5{
+  left:61%;
+  animation-duration:9s;
+  animation-delay:0.5s;
+}
+
+.leaf2-6{
+  left:75%;
+  animation-duration:12s;
+  animation-delay:2.5s;
+}
+
+.leaf2-7{
+  left:88%;
+  animation-duration:8.5s;
+  animation-delay:1.2s;
+}
+
+.leaf2-8{
+  left:95%;
+  animation-duration:10s;
+  animation-delay:3s;
+}
+
+
+
+
+@keyframes daunScreen2Anim{
+
+  0%{
+
+    transform:
+      translateY(-20vh)
+      rotate(0deg)
+      translateX(0px);
+
+    opacity:0;
+  }
+
+  10%{
+    opacity:1;
+  }
+
+  25%{
+
+    transform:
+      translateY(25vh)
+      rotate(90deg)
+      translateX(-20px);
+  }
+
+  50%{
+
+    transform:
+      translateY(55vh)
+      rotate(180deg)
+      translateX(20px);
+  }
+
+  75%{
+
+    transform:
+      translateY(80vh)
+      rotate(270deg)
+      translateX(-15px);
+  }
+
+  100%{
+
+    transform:
+      translateY(120vh)
+      rotate(360deg)
+      translateX(15px);
+
+    opacity:0;
+  }
+}
+
+
+
+#efekDaunScreen3{
+  position:absolute;
+
+  inset:0;
+
+  overflow:hidden;
+
+  pointer-events:none;
+
+  z-index:200;
+}
+
+
+
+
+.leaf3{
+  position:absolute;
+
+  width:2vw;
+  height:3.8vw;
+
+  top:-15%;
+
+  border-radius:
+    100% 0 100% 0;
+
+  background:
+    linear-gradient(
+      180deg,
+
+      #86CB0E 8%,
+      #83C50D 24%,
+      #78BD0B 38%,
+      #67AE07 51%,
+      #4F9A01 63%,
+      #499500 65%,
+      #2F6C00 100%
+    );
+
+  opacity:0.9;
+
+  filter:
+    drop-shadow(
+      0 0 8px
+      rgba(134,203,14,0.5)
+    );
+
+  animation:
+    daunScreen3Anim linear infinite;
+
+  transform-origin:center;
+
+  box-shadow:
+    inset -2px -2px 4px rgba(0,0,0,0.2),
+    inset 2px 2px 4px rgba(255,255,255,0.2);
+}
+
+
+
+
+.leaf3-1{
+  left:5%;
+  animation-duration:8s;
+  animation-delay:0s;
+}
+
+.leaf3-2{
+  left:17%;
+  animation-duration:10s;
+  animation-delay:1s;
+}
+
+.leaf3-3{
+  left:30%;
+  animation-duration:7s;
+  animation-delay:2s;
+}
+
+.leaf3-4{
+  left:45%;
+  animation-duration:11s;
+  animation-delay:1.5s;
+}
+
+.leaf3-5{
+  left:60%;
+  animation-duration:9s;
+  animation-delay:0.5s;
+}
+
+.leaf3-6{
+  left:74%;
+  animation-duration:12s;
+  animation-delay:2.5s;
+}
+
+.leaf3-7{
+  left:87%;
+  animation-duration:8.5s;
+  animation-delay:1.2s;
+}
+
+.leaf3-8{
+  left:95%;
+  animation-duration:10s;
+  animation-delay:3s;
+}
+
+
+
+
+@keyframes daunScreen3Anim{
+
+  0%{
+
+    transform:
+      translateY(-20vh)
+      rotate(0deg)
+      translateX(0px);
+
+    opacity:0;
+  }
+
+  10%{
+    opacity:1;
+  }
+
+  25%{
+
+    transform:
+      translateY(25vh)
+      rotate(90deg)
+      translateX(-20px);
+  }
+
+  50%{
+
+    transform:
+      translateY(55vh)
+      rotate(180deg)
+      translateX(20px);
+  }
+
+  75%{
+
+    transform:
+      translateY(80vh)
+      rotate(270deg)
+      translateX(-15px);
+  }
+
+  100%{
+
+    transform:
+      translateY(120vh)
+      rotate(360deg)
+      translateX(15px);
+
+    opacity:0;
+  }
+}
+
+
+
+#efekDaunScreen4{
+  position:absolute;
+
+  inset:0;
+
+  overflow:hidden;
+
+  pointer-events:none;
+
+  z-index:200;
+}
+
+
+
+
+.leaf4{
+  position:absolute;
+
+  width:2vw;
+  height:3.8vw;
+
+  top:-15%;
+
+  border-radius:
+    100% 0 100% 0;
+
+  background:
+    linear-gradient(
+      180deg,
+
+      #86CB0E 8%,
+      #83C50D 24%,
+      #78BD0B 38%,
+      #67AE07 51%,
+      #4F9A01 63%,
+      #499500 65%,
+      #2F6C00 100%
+    );
+
+  opacity:0.9;
+
+  filter:
+    drop-shadow(
+      0 0 8px
+      rgba(134,203,14,0.5)
+    );
+
+  animation:
+    daunScreen4Anim linear infinite;
+
+  transform-origin:center;
+
+  box-shadow:
+    inset -2px -2px 4px rgba(0,0,0,0.2),
+    inset 2px 2px 4px rgba(255,255,255,0.2);
+}
+
+
+
+
+.leaf4-1{
+  left:5%;
+  animation-duration:8s;
+  animation-delay:0s;
+}
+
+.leaf4-2{
+  left:18%;
+  animation-duration:10s;
+  animation-delay:1s;
+}
+
+.leaf4-3{
+  left:31%;
+  animation-duration:7s;
+  animation-delay:2s;
+}
+
+.leaf4-4{
+  left:46%;
+  animation-duration:11s;
+  animation-delay:1.5s;
+}
+
+.leaf4-5{
+  left:60%;
+  animation-duration:9s;
+  animation-delay:0.5s;
+}
+
+.leaf4-6{
+  left:74%;
+  animation-duration:12s;
+  animation-delay:2.5s;
+}
+
+.leaf4-7{
+  left:88%;
+  animation-duration:8.5s;
+  animation-delay:1.2s;
+}
+
+.leaf4-8{
+  left:95%;
+  animation-duration:10s;
+  animation-delay:3s;
+}
+
+
+
+
+@keyframes daunScreen4Anim{
+
+  0%{
+
+    transform:
+      translateY(-20vh)
+      rotate(0deg)
+      translateX(0px);
+
+    opacity:0;
+  }
+
+  10%{
+    opacity:1;
+  }
+
+  25%{
+
+    transform:
+      translateY(25vh)
+      rotate(90deg)
+      translateX(-20px);
+  }
+
+  50%{
+
+    transform:
+      translateY(55vh)
+      rotate(180deg)
+      translateX(20px);
+  }
+
+  75%{
+
+    transform:
+      translateY(80vh)
+      rotate(270deg)
+      translateX(-15px);
+  }
+
+  100%{
+
+    transform:
+      translateY(120vh)
+      rotate(360deg)
+      translateX(15px);
+
+    opacity:0;
+  }
+}
+
+
+
+#efekDaunGlobal{
+  position:fixed;
+
+  inset:0;
+
+  overflow:hidden;
+
+  pointer-events:none;
+
+  z-index:200;
+}
+
+
+
+.leafGlobal{
+  position:absolute;
+
+  width:2vw;
+  height:3.8vw;
+
+  top:-15%;
+
+  border-radius:
+    100% 0 100% 0;
+
+  background:
+    linear-gradient(
+      180deg,
+
+      #86CB0E 8%,
+      #83C50D 24%,
+      #78BD0B 38%,
+      #67AE07 51%,
+      #4F9A01 63%,
+      #499500 65%,
+      #2F6C00 100%
+    );
+
+  opacity:0.9;
+
+  filter:
+    drop-shadow(
+      0 0 8px
+      rgba(134,203,14,0.5)
+    );
+
+  animation:
+    daunGlobalAnim linear infinite;
+
+  transform-origin:center;
+
+  box-shadow:
+    inset -2px -2px 4px rgba(0,0,0,0.2),
+    inset 2px 2px 4px rgba(255,255,255,0.2);
+
+  will-change:
+    transform;
+}
+
+
+/* =========================
+   POSISI DAUN
+========================= */
+
+.leafGlobal1{
+  left:4%;
+  animation-duration:8s;
+  animation-delay:0s;
+}
+
+.leafGlobal2{
+  left:16%;
+  animation-duration:10s;
+  animation-delay:1s;
+}
+
+.leafGlobal3{
+  left:29%;
+  animation-duration:7s;
+  animation-delay:2s;
+}
+
+.leafGlobal4{
+  left:44%;
+  animation-duration:11s;
+  animation-delay:1.5s;
+}
+
+.leafGlobal5{
+  left:58%;
+  animation-duration:9s;
+  animation-delay:0.5s;
+}
+
+.leafGlobal6{
+  left:72%;
+  animation-duration:12s;
+  animation-delay:2.5s;
+}
+
+.leafGlobal7{
+  left:86%;
+  animation-duration:8.5s;
+  animation-delay:1.2s;
+}
+
+.leafGlobal8{
+  left:95%;
+  animation-duration:10s;
+  animation-delay:3s;
+}
+
+
+
+
+@keyframes daunGlobalAnim{
+
+  0%{
+
+    transform:
+      translateY(-20vh)
+      rotate(0deg)
+      translateX(0px);
+
+    opacity:0;
+  }
+
+  10%{
+    opacity:1;
+  }
+
+  25%{
+
+    transform:
+      translateY(25vh)
+      rotate(90deg)
+      translateX(-20px);
+  }
+
+  50%{
+
+    transform:
+      translateY(55vh)
+      rotate(180deg)
+      translateX(20px);
+  }
+
+  75%{
+
+    transform:
+      translateY(80vh)
+      rotate(270deg)
+      translateX(-15px);
+  }
+
+  100%{
+
+    transform:
+      translateY(120vh)
+      rotate(360deg)
+      translateX(15px);
+
+    opacity:0;
+  }
+}
+
+
+
+
+#globalRainContainer{
+  position:fixed;
+
+  inset:0;
+
+  overflow:hidden;
+
+  pointer-events:none;
+
+  z-index:300;
+}
+
+
+/* =========================
+   RINTIK HUJAN
+========================= */
+
+.globalRain{
+  position:absolute;
+
+  top:-20%;
+
+  width:0.12vw;
+  height:7vw;
+
+  border-radius:999px;
+
+  opacity:0.6;
+
+  background:
+    linear-gradient(
+      180deg,
+
+      rgba(255,255,255,0) 0%,
+      rgba(255,255,255,0.95) 40%,
+      rgba(220,240,255,0.9) 100%
+    );
+
+  filter:
+    blur(0.3px)
+    drop-shadow(
+      0 0 6px
+      rgba(255,255,255,0.8)
+    );
+
+  animation:
+    globalRainFall linear infinite;
+
+  transform-origin:center;
+}
+
+
+/* =========================
+   POSISI HUJAN
+========================= */
+
+.r1{
+  left:3%;
+  animation-duration:1.2s;
+  animation-delay:0s;
+}
+
+.r2{
+  left:9%;
+  animation-duration:1.4s;
+  animation-delay:0.3s;
+}
+
+.r3{
+  left:15%;
+  animation-duration:1.1s;
+  animation-delay:0.6s;
+}
+
+.r4{
+  left:22%;
+  animation-duration:1.5s;
+  animation-delay:0.2s;
+}
+
+.r5{
+  left:30%;
+  animation-duration:1.2s;
+  animation-delay:0.7s;
+}
+
+.r6{
+  left:38%;
+  animation-duration:1.3s;
+  animation-delay:0.1s;
+}
+
+.r7{
+  left:46%;
+  animation-duration:1.1s;
+  animation-delay:0.4s;
+}
+
+.r8{
+  left:54%;
+  animation-duration:1.6s;
+  animation-delay:0.6s;
+}
+
+.r9{
+  left:61%;
+  animation-duration:1.2s;
+  animation-delay:0.2s;
+}
+
+.r10{
+  left:69%;
+  animation-duration:1.4s;
+  animation-delay:0.5s;
+}
+
+.r11{
+  left:76%;
+  animation-duration:1.1s;
+  animation-delay:0.3s;
+}
+
+.r12{
+  left:82%;
+  animation-duration:1.5s;
+  animation-delay:0.8s;
+}
+
+.r13{
+  left:88%;
+  animation-duration:1.3s;
+  animation-delay:0.4s;
+}
+
+.r14{
+  left:92%;
+  animation-duration:1.2s;
+  animation-delay:0.1s;
+}
+
+.r15{
+  left:96%;
+  animation-duration:1.6s;
+  animation-delay:0.5s;
+}
+
+.r16{
+  left:99%;
+  animation-duration:1.4s;
+  animation-delay:0.9s;
+}
+
+
+
+@keyframes globalRainFall{
+
+  0%{
+
+    transform:
+      translateY(-20vh)
+      translateX(0px)
+      rotate(10deg);
+
+    opacity:0;
+  }
+
+  10%{
+    opacity:0.7;
+  }
+
+  100%{
+
+    transform:
+      translateY(120vh)
+      translateX(-30px)
+      rotate(10deg);
+
+    opacity:0;
+  }
 }
 
 
