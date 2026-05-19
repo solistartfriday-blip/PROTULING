@@ -10263,3 +10263,27 @@ width: 10%;
 }
 
 
+/* =========================================
+   BUTTERFLY SYSTEM
+   ISOLATED CSS
+========================================= */
+
+#butterflyCanvas{
+
+  position:ABSOLUTE;
+
+  inset:0;
+
+  width:20%;
+
+  height:20%;
+
+  pointer-events:none;
+
+  z-index:9999;
+
+  background:transparent;
+
+  overflow:hidden;
+}
+
