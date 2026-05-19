@@ -3267,3 +3267,675 @@ if(wrap){
     }
   );
 }
+
+
+/* =========================================
+   ISOLATED BUTTERFLY SYSTEM
+   NO CONFLICT VERSION
+========================================= */
+
+(() => {
+
+  /*
+  =========================================
+  SAFE VARIABLES
+  =========================================
+  */
+
+  const butterflyCanvas =
+    document.getElementById(
+      'butterflyCanvas'
+    );
+
+  if(!butterflyCanvas) return;
+
+  const butterflyCtx =
+    butterflyCanvas.getContext('2d');
+
+  let butterflyW;
+  let butterflyH;
+
+  /*
+  =========================================
+  RESIZE
+  =========================================
+  */
+
+  function butterflyResize(){
+
+    butterflyW =
+      butterflyCanvas.width =
+      window.innerWidth;
+
+    butterflyH =
+      butterflyCanvas.height =
+      window.innerHeight;
+  }
+
+  butterflyResize();
+
+  window.addEventListener(
+    'resize',
+    butterflyResize
+  );
+
+  /*
+  =========================================
+  STATE
+  =========================================
+  */
+
+  let butterflyX = 300;
+  let butterflyY = 200;
+
+  let butterflyTargetX = 400;
+  let butterflyTargetY = 250;
+
+  let butterflyVX = 0;
+  let butterflyVY = 0;
+
+  let butterflyTime = 0;
+
+  let butterflyLast = null;
+
+  const butterflyMargin = 60;
+
+  /*
+  =========================================
+  TARGET
+  =========================================
+  */
+
+  function butterflyNewTarget(){
+
+    butterflyTargetX =
+      butterflyMargin +
+      Math.random() *
+      (
+        butterflyW -
+        butterflyMargin * 2
+      );
+
+    butterflyTargetY =
+      butterflyMargin +
+      Math.random() *
+      (
+        butterflyH -
+        butterflyMargin * 2
+      );
+  }
+
+  butterflyNewTarget();
+
+  /*
+  =========================================
+  FLAP
+  =========================================
+  */
+
+  let butterflyFlap = 0;
+
+  let butterflyFlapDir = 1;
+
+  const butterflyFlapSpeed =
+    0.045;
+
+  /*
+  =========================================
+  PARTICLES
+  =========================================
+  */
+
+  const butterflyParticles = [];
+
+  function butterflySpawnParticle(){
+
+    butterflyParticles.push({
+
+      x: butterflyX,
+      y: butterflyY,
+
+      vx:
+        (
+          Math.random() - 0.5
+        ) * 0.8,
+
+      vy:
+        (
+          Math.random() - 0.5
+        ) * 0.8,
+
+      life: 1,
+
+      r:
+        Math.random() * 2 + 1
+    });
+  }
+
+  /*
+  =========================================
+  DRAW WING
+  =========================================
+  */
+
+  function butterflyDrawWing(
+    cx,
+    cy,
+    flap,
+    facing
+  ){
+
+    const skew =
+      flap * 0.88;
+
+    const alpha =
+      1 - flap * 0.3;
+
+    butterflyCtx.save();
+
+    butterflyCtx.translate(
+      cx,
+      cy
+    );
+
+    butterflyCtx.scale(
+      facing,
+      1
+    );
+
+    /*
+      BAWAH DIAM
+      ATAS GERAK
+    */
+
+    butterflyCtx.rotate(
+
+      facing === 1
+
+      ? flap * 0.45
+
+      : -flap * 0.45
+    );
+
+    butterflyCtx.transform(
+      1,
+      0,
+      -skew,
+      1,
+      0,
+      0
+    );
+
+    /*
+    =========================================
+    UPPER WING
+    =========================================
+    */
+
+    butterflyCtx.beginPath();
+
+    butterflyCtx.moveTo(0,0);
+
+    butterflyCtx.bezierCurveTo(
+      18,-38,
+      72,-52,
+      88,-30
+    );
+
+    butterflyCtx.bezierCurveTo(
+      100,-14,
+      82,10,
+      60,16
+    );
+
+    butterflyCtx.bezierCurveTo(
+      38,22,
+      14,14,
+      0,0
+    );
+
+    butterflyCtx.closePath();
+
+    const wingGradient =
+      butterflyCtx.createLinearGradient(
+        0,
+        -40,
+        88,
+        16
+      );
+
+    wingGradient.addColorStop(
+      0,
+      `rgba(27,94,32,${alpha})`
+    );
+
+    wingGradient.addColorStop(
+      1,
+      `rgba(56,142,60,${alpha})`
+    );
+
+    butterflyCtx.fillStyle =
+      wingGradient;
+
+    butterflyCtx.fill();
+
+    /*
+    =========================================
+    LOWER WING
+    =========================================
+    */
+
+    butterflyCtx.beginPath();
+
+    butterflyCtx.moveTo(0,0);
+
+    butterflyCtx.bezierCurveTo(
+      12,20,
+      52,54,
+      68,44
+    );
+
+    butterflyCtx.bezierCurveTo(
+      80,36,
+      70,16,
+      56,12
+    );
+
+    butterflyCtx.bezierCurveTo(
+      36,6,
+      14,8,
+      0,0
+    );
+
+    butterflyCtx.closePath();
+
+    const lowerGradient =
+      butterflyCtx.createLinearGradient(
+        0,
+        0,
+        68,
+        44
+      );
+
+    lowerGradient.addColorStop(
+      0,
+      `rgba(38,120,44,${alpha})`
+    );
+
+    lowerGradient.addColorStop(
+      1,
+      `rgba(27,94,32,${alpha})`
+    );
+
+    butterflyCtx.fillStyle =
+      lowerGradient;
+
+    butterflyCtx.fill();
+
+    butterflyCtx.restore();
+  }
+
+  /*
+  =========================================
+  DRAW BODY
+  =========================================
+  */
+
+  function butterflyDrawBody(
+    cx,
+    cy
+  ){
+
+    butterflyCtx.beginPath();
+
+    butterflyCtx.ellipse(
+      cx,
+      cy,
+      5,
+      20,
+      0,
+      0,
+      Math.PI * 2
+    );
+
+    const bodyGradient =
+      butterflyCtx.createLinearGradient(
+        cx,
+        cy - 20,
+        cx,
+        cy + 20
+      );
+
+    bodyGradient.addColorStop(
+      0,
+      '#43a047'
+    );
+
+    bodyGradient.addColorStop(
+      1,
+      '#1b5e20'
+    );
+
+    butterflyCtx.fillStyle =
+      bodyGradient;
+
+    butterflyCtx.fill();
+
+    /*
+    HEAD
+    */
+
+    butterflyCtx.beginPath();
+
+    butterflyCtx.arc(
+      cx,
+      cy - 22,
+      6,
+      0,
+      Math.PI * 2
+    );
+
+    butterflyCtx.fillStyle =
+      '#2e7d32';
+
+    butterflyCtx.fill();
+
+    /*
+    ANTENNA
+    */
+
+    [-1,1].forEach(side => {
+
+      butterflyCtx.beginPath();
+
+      butterflyCtx.moveTo(
+        cx + side,
+        cy - 26
+      );
+
+      butterflyCtx.quadraticCurveTo(
+        cx + side * 10,
+        cy - 42,
+        cx + side * 14,
+        cy - 52
+      );
+
+      butterflyCtx.strokeStyle =
+        '#2e7d32';
+
+      butterflyCtx.lineWidth = 1;
+
+      butterflyCtx.stroke();
+    });
+  }
+
+  /*
+  =========================================
+  MAIN LOOP
+  =========================================
+  */
+
+  function butterflyFrame(ts){
+
+    if(!butterflyLast){
+
+      butterflyLast = ts;
+    }
+
+    const delta =
+      Math.min(
+        ts - butterflyLast,
+        50
+      );
+
+    butterflyLast = ts;
+
+    butterflyTime += delta;
+
+    butterflyCtx.clearRect(
+      0,
+      0,
+      butterflyW,
+      butterflyH
+    );
+
+    /*
+    =========================================
+    MOVE
+    =========================================
+    */
+
+    const dx =
+      butterflyTargetX -
+      butterflyX;
+
+    const dy =
+      butterflyTargetY -
+      butterflyY;
+
+    const distance =
+      Math.sqrt(
+        dx*dx + dy*dy
+      );
+
+    if(distance < 50){
+
+      butterflyNewTarget();
+    }
+
+    butterflyVX +=
+      dx *
+      0.00075 *
+      delta;
+
+    butterflyVY +=
+      dy *
+      0.00075 *
+      delta;
+
+    const speed =
+      Math.sqrt(
+        butterflyVX *
+        butterflyVX +
+
+        butterflyVY *
+        butterflyVY
+      );
+
+    const maxSpeed = 2.8;
+
+    if(speed > maxSpeed){
+
+      butterflyVX =
+        butterflyVX /
+        speed *
+        maxSpeed;
+
+      butterflyVY =
+        butterflyVY /
+        speed *
+        maxSpeed;
+    }
+
+    butterflyX =
+      Math.max(
+        butterflyMargin,
+
+        Math.min(
+          butterflyW -
+          butterflyMargin,
+
+          butterflyX +
+          butterflyVX
+        )
+      );
+
+    butterflyY =
+      Math.max(
+        butterflyMargin,
+
+        Math.min(
+          butterflyH -
+          butterflyMargin,
+
+          butterflyY +
+          butterflyVY
+        )
+      );
+
+    /*
+    =========================================
+    FLAP
+    =========================================
+    */
+
+    butterflyFlap +=
+      butterflyFlapDir *
+      butterflyFlapSpeed;
+
+    if(butterflyFlap >= 1){
+
+      butterflyFlap = 1;
+
+      butterflyFlapDir = -1;
+    }
+
+    if(butterflyFlap <= 0){
+
+      butterflyFlap = 0;
+
+      butterflyFlapDir = 1;
+    }
+
+    const easedFlap =
+
+      butterflyFlap < 0.5
+
+      ? 2 *
+        butterflyFlap *
+        butterflyFlap
+
+      : 1 -
+        Math.pow(
+          -2 *
+          butterflyFlap +
+          2,
+          2
+        ) / 2;
+
+    /*
+    =========================================
+    DRAW
+    =========================================
+    */
+
+    butterflyCtx.save();
+
+    butterflyCtx.translate(
+      butterflyX,
+      butterflyY
+    );
+
+    butterflyDrawWing(
+      0,
+      0,
+      easedFlap,
+      1
+    );
+
+    butterflyDrawWing(
+      0,
+      0,
+      easedFlap,
+      -1
+    );
+
+    butterflyDrawBody(
+      0,
+      0
+    );
+
+    butterflyCtx.restore();
+
+    /*
+    =========================================
+    PARTICLES
+    =========================================
+    */
+
+    if(Math.random() < 0.3){
+
+      butterflySpawnParticle();
+    }
+
+    for(
+
+      let i =
+        butterflyParticles.length - 1;
+
+      i >= 0;
+
+      i--
+    ){
+
+      const particle =
+        butterflyParticles[i];
+
+      particle.x +=
+        particle.vx;
+
+      particle.y +=
+        particle.vy;
+
+      particle.life -= 0.03;
+
+      if(
+        particle.life <= 0
+      ){
+
+        butterflyParticles.splice(
+          i,
+          1
+        );
+
+        continue;
+      }
+
+      butterflyCtx.beginPath();
+
+      butterflyCtx.arc(
+        particle.x,
+        particle.y,
+        particle.r *
+        particle.life,
+        0,
+        Math.PI * 2
+      );
+
+      butterflyCtx.fillStyle =
+        `rgba(
+          165,
+          214,
+          167,
+          ${particle.life * 0.4}
+        )`;
+
+      butterflyCtx.fill();
+    }
+
+    requestAnimationFrame(
+      butterflyFrame
+    );
+  }
+
+  /*
+  =========================================
+  START
+  =========================================
+  */
+
+  requestAnimationFrame(
+    butterflyFrame
+  );
+
+})();
